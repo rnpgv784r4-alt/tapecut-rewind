@@ -1,4 +1,4 @@
-# Tape Noodle v19
+# TapeNoodle v19
 
 Deploy these extracted files as a static GitHub Pages project. Place index.html at the repository root on main. Keep the scnet folder, .nojekyll, licenses, icons, JavaScript, ONNX and WASM files intact. Publish from main at /(root). No build step or backend is needed.
 
