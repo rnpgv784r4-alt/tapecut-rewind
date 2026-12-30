@@ -162,6 +162,13 @@ function busy(active){
  if(active){$('player').pause();$('background').textContent='iOS may pause processing while you’re away. Return here to continue.';cancelled=false;$('original').pause();stop();clear();$('progress').removeAttribute('value')}
 }
 $('cancel').onclick=()=>{cancelled=true;abort?.(new Error('cancel'))}
+$('saveName').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+// Share the app itself: the phone's own share menu, or the link is copied where there is none
+if($('shareApp'))$('shareApp').onclick=async()=>{
+ const url=location.origin+location.pathname,say=t=>{$('shareSaid').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('shareSaid').textContent='',2500)}
+ if(navigator.share){try{await navigator.share({title:'TapeNoodle',text:'Cut, mix and split audio right in your browser.',url})}catch(e){if(e.name!=='AbortError')say('Couldn’t open sharing')}return}
+ try{await navigator.clipboard.writeText(url);say('Link copied')}catch{say(url)}
+}
 const recoveryMode=document.documentElement.classList.contains('lite')
 const mobileDevice=recoveryMode||/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
 let compact=false
@@ -293,7 +300,10 @@ async function encode(original){
    job.levels=levels;job.rate=$('rate').value
    try{await shelf.put('jobs',job.id,job)}catch{await forget()}
   }
-  worker=new Worker('./encode.js?v=12')
+   // The name can be changed while the MP3 is being made. Whatever the box holds when it finishes is the name it is saved under
+  const tag=original?'original':levels.filter(Boolean).length===1?labels[levels.findIndex(Boolean)].toLowerCase():levels[0]?'mix':'instrumental',named=title+'-'+tag
+  $('saveName').value=named;$('saveName').placeholder=named;$('nameRow').hidden=false
+ worker=new Worker('./encode.js?v=12')
   const encoder=worker
   let blob
   encoder.onerror=()=>abort?.(Error('Encoder unavailable'))
@@ -335,8 +345,11 @@ async function encode(original){
   if(!blob)throw Error("Incomplete MP3")
   $('status').textContent='Saving MP3…';$('progress').value=1
   if(cancelled)return
-  const tag=original?'original':levels.filter(Boolean).length===1?labels[levels.findIndex(Boolean)].toLowerCase():levels[0]?'mix':'instrumental'
-  $('download').download=title+'-'+tag+'.mp3'
+  // Still typing the name: wait until the keyboard is put away, so half a name is never saved
+  if(document.activeElement===$('saveName')){$('status').textContent='MP3 is ready. Finish the name, then tap Done on the keyboard.';await new Promise(done=>{const tick=setInterval(()=>{if(cancelled||document.activeElement!==$('saveName')){clearInterval(tick);done()}},150)});if(!cancelled)$('status').textContent='Saving MP3…'}
+  if(cancelled)return
+  const typed=$('saveName').value.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').replace(/\.mp3$/i,'').trim()
+  $('download').download=(typed||named)+'.mp3'
 
   $('download').href=$('out').src=URL.createObjectURL(blob);$('result').hidden=false
   $('cancel').disabled=true
@@ -349,6 +362,7 @@ async function encode(original){
  finally{
   clearTimeout(watchdog)
   worker?.terminate();worker=null;abort=null;$('cancel').disabled=false
+  $('nameRow').hidden=true
   if(cancelled)await forget()
   busy(false);if(!$('result').hidden)$('result').scrollIntoView({block:'nearest'})
  }
