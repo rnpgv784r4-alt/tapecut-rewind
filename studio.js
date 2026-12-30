@@ -165,9 +165,9 @@ $('cancel').onclick=()=>{cancelled=true;abort?.(new Error('cancel'))}
 $('saveName').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
 // Share the app itself: the phone's own share menu, or the link is copied where there is none
 if($('shareApp'))$('shareApp').onclick=async()=>{
- const url=location.origin+location.pathname,say=t=>{$('shareSaid').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('shareSaid').textContent='',2500)}
- if(navigator.share){try{await navigator.share({title:'TapeNoodle',text:'Cut, mix and split audio right in your browser.',url})}catch(e){if(e.name!=='AbortError')say('Couldn’t open sharing')}return}
- try{await navigator.clipboard.writeText(url);say('Link copied')}catch{say(url)}
+ const url=location.origin+location.pathname,say=t=>{$('shareSaid').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('shareSaid').textContent='Share',2500)}
+ if(navigator.share){try{await navigator.share({title:'TapeNoodle',text:'Cut, mix and split audio right in your browser.',url})}catch(e){if(e.name!=='AbortError')say('Couldn’t share')}return}
+ try{await navigator.clipboard.writeText(url);say('Link copied')}catch{say('Couldn’t copy')}
 }
 const recoveryMode=document.documentElement.classList.contains('lite')
 const mobileDevice=recoveryMode||/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)

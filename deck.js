@@ -1,6 +1,6 @@
 ;(()=>{
  if(!recoveryMode)$('face').setAttribute('href',$('face').dataset.art)
- const audio=$('original'),home=$('home'),buttons=document.querySelectorAll('nav button')
+ const audio=$('original'),home=$('home'),buttons=document.querySelectorAll('nav button[data-panel]')
  function show(id){
   if(id!=='home'){audio.pause();$('out').pause();stop()}
   if(id!=='shelf')$('player').pause()

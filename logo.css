@@ -3,11 +3,4 @@
 .wordmark svg{display:block;width:100%;height:auto;overflow:visible}
 .wordmark text{font:400 200px "Noodle Poster",Impact,"Arial Narrow Bold","Arial Narrow",sans-serif;fill:#7c634c}
 header .wordmark{width:72%;margin:auto}
-#hero{position:relative}
-#shareApp{position:absolute;right:0;bottom:2px;width:44px;height:44px;min-height:0;margin:0;padding:9px;border:0;border-radius:50%;background:none;box-shadow:none;color:#745b42;cursor:pointer}
-#shareApp:after,#shareApp:before{content:none}
-#shareApp svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#shareApp:active{background:#745b4222}
-#shareSaid{position:absolute;right:2px;top:100%;white-space:nowrap;font:700 12px/1.2 system-ui,sans-serif;color:#745b42;letter-spacing:0;text-transform:none}
-#shareSaid:empty{display:none}
-.working #shareApp{display:none}
+nav button{width:min(25%,130px)}
