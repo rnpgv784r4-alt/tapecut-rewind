@@ -65,3 +65,8 @@ attribution, github.com/starrytong/SCNet/issues/35; Demucs htdemucs
 weights: see the README; MRX: MIT, Copyright 2023 Mitsubishi Electric Research Laboratories (MERL), the
 repository's .reuse/dep5 naming each checkpoint; TIGER's DnR model: Apache 2.0, its model card,
 huggingface.co/JusperLee/TIGER-DnR).
+
+
+Anton typeface (anton.woff2)
+Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

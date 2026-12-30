@@ -95,7 +95,7 @@ $('file').onchange=async()=>{
  discard();raw=null;previewFile=null;busy(true)
  URL.revokeObjectURL($('original').src);$('original').removeAttribute('src')
  $('info').textContent=f.name
- $('background').textContent='Keep TapeCut open. Files in iCloud may need to download first.'
+ $('background').textContent='Keep Tape Noodle open. Files in iCloud may need to download first.'
  let timer,reader,fail
  const interrupted=new Promise((_,reject)=>{fail=reject})
  abort=fail
@@ -168,7 +168,7 @@ let compact=false
 if(mobileDevice){
  $('mode').value='safe'
  $('mode').parentElement.hidden=true
- $('modeHint').textContent='Low memory mode · One short section at a time. Keep TapeCut open. For an MP3 with all tracks, use Export original below.'
+ $('modeHint').textContent='Low memory mode · One short section at a time. Keep Tape Noodle open. For an MP3 with all tracks, use Export original below.'
 }
 function parallelism(resuming,total){
  if(compact||resuming||total<2||$('mode').value==='safe')return 1
@@ -242,7 +242,7 @@ async function split(resuming=false){
     shutdown()
     if(cancelled||width===1)throw e
     width=1
-    $('background').textContent='Switched to one section at a time. Keep TapeCut open.'
+    $('background').textContent='Switched to one section at a time. Keep Tape Noodle open.'
     continue
    }finally{abort=null}
    for(const {k,n,audio,cached} of batch){
@@ -345,7 +345,7 @@ async function encode(original){
    $('msg').textContent='Saved to your MP3 library.'
    await forget()
   }catch{$('msg').textContent='MP3 ready. Library storage unavailable or full. Download your copy now.'}
- }catch(e){$('msg').textContent=cancelled?'Export canceled.':e.message==='stall'?'Encoding stalled. Keep TapeCut open and try exporting again.':'MP3 export failed. Try a shorter clip.'}
+ }catch(e){$('msg').textContent=cancelled?'Export canceled.':e.message==='stall'?'Encoding stalled. Keep Tape Noodle open and try exporting again.':'MP3 export failed. Try a shorter clip.'}
  finally{
   clearTimeout(watchdog)
   worker?.terminate();worker=null;abort=null;$('cancel').disabled=false
@@ -356,7 +356,7 @@ async function encode(original){
 async function forget(){
  const old=job;job=null
  if(old)await shelf.drop(old.id).catch(()=>{})
- $('background').textContent='Keep TapeCut open. Recovery storage is unavailable for this task.'
+ $('background').textContent='Keep Tape Noodle open. Recovery storage is unavailable for this task.'
 }
 async function checkpoint(original,step=section){
  await forget()
@@ -411,7 +411,7 @@ shelf.refresh();recover()
 $('mode').onchange=()=>{
  $('modeHint').textContent={
   dual:'Two sections use more memory and may crash a phone. If interrupted, Resume uses one at a time.',
-  safe:'Shorter sections use less memory and may change separation quality. Keep TapeCut open while it works.',
+  safe:'Shorter sections use less memory and may change separation quality. Keep Tape Noodle open while it works.',
   auto:'Auto uses one section at a time on phones with unknown memory. First use downloads about 25 MB.'
  }[$('mode').value]
 }

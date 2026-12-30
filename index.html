@@ -1,5 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TapeCut Rewind • MP3 studio</title>
-<meta name="apple-mobile-web-app-title" content="TapeCut Rewind"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="./tape-32.png?v=8"><link rel="manifest" href="./manifest.webmanifest?v=8">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tape Noodle • MP3 studio</title>
+<meta name="apple-mobile-web-app-title" content="Tape Noodle"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="./tape-32.png?v=8"><link rel="manifest" href="./manifest.webmanifest?v=8">
 <style>
 *{box-sizing:border-box}body{background:#ede8da;color:#202323;font:16px system-ui;margin:0;padding:5vh 18px}main{max-width:460px;margin:auto}header,section{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font:bold italic 26px Arial;letter-spacing:-1px}small,footer{font:12px monospace;letter-spacing:1px}article{margin:25px 0 18px;background:#fffdf4;border:2px solid;border-radius:22px;box-shadow:0 5px;padding:20px}.tape{background:linear-gradient(#ff663c 40%,#ffaf42 40% 51%,#ffdb74 51% 62%,#293536 62%);padding:18px 15%;border:3px solid;border-radius:12px;position:relative}.tape:before{content:'A';position:absolute;left:5%;font:bold 18px Arial}.window{padding:8px;background:#161e20;border-radius:80px;display:flex;align-items:center;justify-content:space-between}.window:after,.window:before{content:'';width:28%;aspect-ratio:1;background:radial-gradient(circle,#232626 20%,transparent 21% 34%,#fff7df 35% 64%,#384343 65%),repeating-conic-gradient(#fff7df 0 16deg,#252a28 16deg 60deg);border-radius:50%}i{width:30%;height:20px;background:repeating-linear-gradient(90deg,#f7deb0 0 2px,transparent 2px 7px)}
 h1{font:bold 32px Arial;letter-spacing:-1.4px;margin-bottom:6px}p{font-size:14px;color:#515552;overflow-wrap:anywhere;line-height:1.5;margin:6px 0 18px}button,a,input,select{font:inherit;border:1.5px solid;border-radius:10px;padding:13px;background:#fffdf4;width:100%;color:inherit}button,a{display:block;cursor:pointer;text-align:center;font-weight:bold;text-decoration:none;background:#ff693e}label{flex:1;font-size:13px;font-weight:bold}input,select{margin:6px 0 14px;font-size:16px}audio{width:100%;margin:14px 0}footer{text-align:center;letter-spacing:0}footer a{display:inline;padding:0;border:none;background:none} [hidden]{display:none}button:disabled{opacity:.6}
@@ -7,12 +7,12 @@ h1{font:bold 32px Arial;letter-spacing:-1.4px;margin-bottom:6px}p{font-size:14px
 body{padding-top:20px}article{margin-top:14px;padding:16px}.tape{padding:9px 24%}h1{margin-top:16px;font-size:27px}
 #desk{background:#243135;color:#fff9e9;border-radius:14px;padding:15px;margin:12px 0}#desk p{color:#dae2dd;font-size:13px;margin:6px 0 12px}output{float:right;font:13px monospace;color:#ffd175}input[type=range]{padding:0;accent-color:#ff854e;height:28px;margin:1px 0 8px}#desk button{font-size:13px;padding:12px 2px;border:none;color:#202323;min-height:44px}#desk section{gap:5px;margin-bottom:10px}#desk button[aria-pressed=true],#listen{background:#ffbe55}#desk button[aria-pressed=false],#desk #reset{background:#405358;color:white}#desk label{display:block}#desk #reset{width:30%}#status{min-height:18px}audio{margin:5px 0}#pick{margin-bottom:10px}summary{cursor:pointer;padding:7px 0;font-weight:bold;font-size:14px}
 </style><link rel=stylesheet href="deck.css?v=19">
-<link rel="stylesheet" href="logo.css"><script defer src="logo.js?v=19"></script><script>if(new URLSearchParams(location.search).has('safe'))document.documentElement.classList.add('lite')</script>
-<style>.lite .console,.lite #hero,.lite #feature{display:none!important}.lite #home:before{content:'TapeCut Rewind · Recovery';display:block;text-align:center;font-weight:bold;color:#765d44;margin:20px 0}#home.processing .console{display:none}</style>
+<link rel="stylesheet" href="logo.css?v=20"><script>if(new URLSearchParams(location.search).has('safe'))document.documentElement.classList.add('lite')</script>
+<style>.lite .console,.lite #hero,.lite #feature{display:none!important}.lite #home:before{content:'Tape Noodle · Recovery';display:block;text-align:center;font-weight:bold;color:#765d44;margin:20px 0}#home.processing .console{display:none}</style>
 <main><svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="brownInk" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feColorMatrix type="matrix" values="0 0 0 0 .486275 0 0 0 0 .388235 0 0 0 0 .298039 0 -2.21739 0 0 2.08696"/></filter></defs></svg>
 <div id=home>
 <div id=hero>
-<h1 class="wordmark flip-logo" role="img" aria-label="TapeCut Rewind"><span class="art" aria-hidden="true"><img class="prefix" src="rewind.png" alt=""><img class="letter-r" src="rewind.png" alt=""><img class="suffix" src="rewind.png" alt=""></span></h1>
+<h1 class="wordmark" role="img" aria-label="Tape Noodle"><svg viewBox="0 0 1000 172" aria-hidden="true"><text x="500" y="160" text-anchor="middle" textLength="984" lengthAdjust="spacingAndGlyphs">TAPE NOODLE</text></svg></h1>
 <div class=tag>Cut tapes. Keep the vibe.<br>Export what matters.</div>
 </div>
 <div class="console">
@@ -24,7 +24,7 @@ body{padding-top:20px}article{margin-top:14px;padding:16px}.tape{padding:9px 24%
 <linearGradient id="ivory" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ddc093"/><stop offset=".45" stop-color="#f6e4bd"/><stop offset="1" stop-color="#ffefcd"/></linearGradient>
 <path id="rest" d="M399 100L424 138" stroke="url(#ivory)" stroke-width="7" stroke-linecap="round"/>
 </defs>
-<image id="face" data-art="deck-art.png" x="-627" y="-339" width="1254" height="1254"/>
+<image id="face" data-art="deck-art.png?v=20" x="3" y="0" width="620" height="342"/>
 <g transform="translate(152 138)"><use class="rotor" href="#spool" style="transform-origin:0 0"/></g>
 <g transform="translate(280 138)"><use class="rotor" href="#spool" style="transform-origin:0 0"/></g>
 <use href="#rest"/><use href="#rest" x="106"/>
@@ -72,7 +72,7 @@ body{padding-top:20px}article{margin-top:14px;padding:16px}.tape{padding:9px 24%
 #shelf h2{margin:0 0 8px;letter-spacing:-1px}#rows>div,#recovery>div{border-top:1px solid #ccc6b7;padding:14px 0;overflow-wrap:anywhere}
 #rows p{margin:4px 0 9px}#rows section{gap:6px}#rows button{width:auto;flex:1;font-size:14px;padding:12px 6px}#rows button+button,#recovery button+button{background:none}#rows button:last-child{color:#993519}#playing{overflow-wrap:anywhere}#notice:empty{display:none}
 </style>
-<h2>MP3 library</h2><p>Exports save here on this device. Download a copy to Files before clearing site data or removing TapeCut.</p>
+<h2>MP3 library</h2><p>Exports save here on this device. Download a copy to Files before clearing site data or removing Tape Noodle.</p>
 <div id=recovery></div><div id=playing></div><audio id=player hidden controls></audio>
 <input id=search hidden type=search placeholder="Search tracks" aria-label="Search tracks">
 <p id=notice role=status></p><div id=rows></div></article><article id=prefs hidden><h2>Settings</h2><label>Default MP3 quality<select id=quality></select></label>
@@ -84,4 +84,4 @@ body{padding-top:20px}article{margin-top:14px;padding:16px}.tape{padding:9px 24%
 <button data-panel=shelf><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M7 15H17"/></svg>Library<span id=count></span></button>
 <button data-panel=prefs><svg viewBox="0 0 24 24"><path d="M10 2H14L15 5L17 6L20 5L22 9L20 11V13L22 15L20 19L17 18L15 19L14 22H10L9 19L7 18L4 19L2 15L4 13V11L2 9L4 5L7 6L9 5Z"/><circle cx="12" cy="12" r="3.5"/></svg>Settings</button>
 </nav></main>
-<script src="shelf.js?v=14"></script><script src="movie.js?v=14"></script><script src="studio.js?v=19"></script><script src="deck.js?v=19"></script></html>
+<script src="shelf.js?v=14"></script><script src="movie.js?v=14"></script><script src="studio.js?v=20"></script><script src="deck.js?v=19"></script></html>
